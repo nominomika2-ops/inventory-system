@@ -23,7 +23,7 @@
                 type="text"
                 name="search"
                 class="form-control"
-                placeholder="Search product name..."
+                placeholder="Search product or supplier..."
                 value="{{ request('search') }}"
             >
         </div>
@@ -79,7 +79,6 @@
 
                 {{-- Product Image --}}
                 @if ($product->image)
-
                     <img
                         src="{{ asset('storage/' . $product->image) }}"
                         width="50"
@@ -87,11 +86,8 @@
                         style="object-fit: cover;"
                         alt="Product Image"
                     >
-
                 @else
-
                     <p class="text-muted">No image</p>
-
                 @endif
 
                 <p>Stock: {{ $product->stock }}</p>
