@@ -20,9 +20,7 @@ class ProductController extends Controller
         // Validate search and filter inputs
         $filters = $request->validate([
             'search' => 'nullable|string|max:255',
-
             'category_id' => 'nullable|integer|exists:categories,id',
-
             'stock' => [
                 'nullable',
                 Rule::in(['low', 'out']),
@@ -35,9 +33,18 @@ class ProductController extends Controller
         // Start product query
         $query = Product::with(['category', 'suppliers']);
 
-        // Search by product name
+        // Search by product name or supplier name
         if ($search !== '') {
-            $query->where('name', 'like', '%' . $search . '%');
+            $query->where(function ($searchQuery) use ($search) {
+                $searchQuery->where('name', 'like', '%' . $search . '%')
+                    ->orWhereHas('suppliers', function ($supplierQuery) use ($search) {
+                        $supplierQuery->where(
+                            'name',
+                            'like',
+                            '%' . $search . '%'
+                        );
+                    });
+            });
         }
 
         // Filter by category
